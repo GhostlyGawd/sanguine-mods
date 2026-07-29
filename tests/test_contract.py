@@ -233,6 +233,19 @@ class ContractTests(unittest.TestCase):
         self.assertIn("Owner authorization reference", report)
         self.assertIn("not-run / pass / fail / blocked", report)
 
+    def test_repository_git_policy_preserves_authority_and_work(self):
+        policy = read(ROOT / "AGENTS.md")
+        project_spec = read(ROOT / "docs" / "PROJECT_SPEC.md")
+        workpad = read(ROOT / "docs" / "WORKPAD.md")
+        self.assertIn("Policy version: `1.0.0`", policy)
+        self.assertIn("Branch prefix", policy)
+        self.assertIn("`agent/`", policy)
+        self.assertIn("identity guard before every commit and", policy)
+        self.assertIn("Never bypass hooks", policy)
+        self.assertIn("contains no unique work", policy)
+        self.assertIn("Do not merge", workpad)
+        self.assertIn("feature-branch commits and pushes are authorized", project_spec)
+
 
 if __name__ == "__main__":
     unittest.main()

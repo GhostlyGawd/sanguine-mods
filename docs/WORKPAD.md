@@ -7,8 +7,12 @@
 - Portfolio state: `untracked`
 - Approved outcome: Build the Sanguine Adaptation vertical slice, opt-in local
   diagnostic helper, and controlled external alpha tester kit.
-- Delivery boundary: Modify and validate the working tree. Do not commit, push,
-  publish, release, change repository settings, or choose a license.
+- Delivery boundary: Commit validated logical checkpoints and push active
+  `agent/` feature branches as work progresses. Do not merge, force-push,
+  release, publish packages, change repository settings, or choose a license
+  without separate owner authorization.
+- Active branch: `agent/sanguine-adaptation-alpha-kit`, tracking its matching
+  remote branch.
 - Current semantic state: Mod source, local diagnostic helper, deterministic
   alpha kit, and worker validation are complete. Stage A compilation and startup
   remain open; Stage B is locked.
@@ -86,6 +90,7 @@ Closeout criteria:
 | Deterministic alpha kit and nested checksums | Required | Packager nests unchanged mod and diagnostic ZIPs with SHA-256 manifest | Exact-entry, replay, nested-hash, missing-input, and binary-exclusion tests pass | `docs/DEVELOPMENT.md` | Proven |
 | External tester data boundary | Required | Guide and template prohibit saves, game bundles, raw logs, and personal data | Documentation contract checks pass; live tester compliance remains open | Tester guide, report template, and diagnostics guide | Worker proof complete; external proof open |
 | Existing architecture and diagnostic visuals | Reviewed | No runtime UI or architecture changed; current diagram and sanitized terminal capture remain accurate | Referenced assets and surrounding claims reviewed | README visuals | Reviewed and unaffected |
+| Feature-branch checkpoints and pushes | Required | Root `AGENTS.md` defines branch, identity, hook, push, cleanup, and handoff policy | Repository-policy contract test and identity hooks | `AGENTS.md`, Project Specification, and this workpad | Active and proven for the current remote branch |
 | Real screenshots with recorded runtime provenance | Required for release | Not possible without game runtime | Live gate | Dated evidence record | Blocked |
 | License | Required for release | Owner decision required | Not applicable | README readiness section | Blocked |
 
@@ -139,10 +144,10 @@ changelog, visuals, and dated evidence.
 
 ## Handoff status
 
-The source implementation, local diagnostic helper, and alpha kit are ready for
-owner review. Distribution and all external validation still require separate
-owner action. No backend, commit, push, release, or publication action was
-performed.
+The source implementation, local diagnostic helper, and alpha kit are
+checkpointed on the active remote feature branch. Distribution to testers and
+all external validation still require separate owner action. No backend,
+merge, release, or package publication action was performed.
 
 ## Next owner, gates, evidence, and resume route
 

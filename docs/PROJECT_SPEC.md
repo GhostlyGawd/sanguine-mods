@@ -25,7 +25,9 @@ after reviewing Stage A evidence.
 - This repository does not import or change Money On Kill source.
 - The MVP does not create shared services, external infrastructure, network
   integrations, automatic telemetry, or a new repository.
-- GitHub and Nexus publication are outside the current implementation scope.
+- Normal validated feature-branch commits and pushes are authorized by
+  `AGENTS.md`. Merge, GitHub release, and Nexus publication remain separate
+  owner actions.
 - Tester recruitment, kit distribution, and public beta access require a
   separate owner action.
 - Repository visibility, settings, topics, release tags, and licensing require a separate owner decision.
