@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "customBounds": {
+    "killsPerMilestone": [5, 200],
+    "healthPerMilestone": [1, 10],
+    "maximumBonus": [0, 100]
+  },
+  "presets": {
+    "Hardcore": {
+      "killsPerMilestone": 50,
+      "healthPerMilestone": 1,
+      "maximumBonus": 10
+    },
+    "Balanced": {
+      "killsPerMilestone": 25,
+      "healthPerMilestone": 1,
+      "maximumBonus": 20
+    },
+    "Accelerated": {
+      "killsPerMilestone": 10,
+      "healthPerMilestone": 2,
+      "maximumBonus": 40
+    }
+  }
+}

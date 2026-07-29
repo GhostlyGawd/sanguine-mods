@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="330" viewBox="0 0 1120 330" role="img" aria-labelledby="title description">
+  <title id="title">Sanguine diagnostic helper terminal output</title>
+  <description id="description">A sanitized capture from the synthetic validation run. The helper found one matching Redscript line and one matching CET line. Network upload is disabled.</description>
+  <rect width="1120" height="330" rx="16" fill="#101318"/>
+  <rect x="1" y="1" width="1118" height="328" rx="15" fill="none" stroke="#303640" stroke-width="2"/>
+  <circle cx="28" cy="26" r="7" fill="#ff5f57"/>
+  <circle cx="50" cy="26" r="7" fill="#febc2e"/>
+  <circle cx="72" cy="26" r="7" fill="#28c840"/>
+  <text x="92" y="31" fill="#aab2bf" font-family="Consolas, 'Courier New', monospace" font-size="16">Windows PowerShell — synthetic fixture</text>
+  <g fill="#e7ebf0" font-family="Consolas, 'Courier New', monospace" font-size="19">
+    <text x="28" y="78" fill="#ff5c7a">Sanguine diagnostic preview</text>
+    <text x="28" y="112">  Redscript log: available, 1 matching lines</text>
+    <text x="28" y="146">  CET log:       available, 1 matching lines</text>
+    <text x="28" y="180" fill="#78dba9">  Network upload: disabled</text>
+    <text x="28" y="226">Created sanitized report:</text>
+    <text x="28" y="260" fill="#a9c7ff">[REDACTED_OUTPUT_PATH]\SanguineDiagnostics-&lt;timestamp&gt;-&lt;id&gt;.zip</text>
+    <text x="28" y="298">Review the three files in the ZIP before sharing it.</text>
+  </g>
+</svg>

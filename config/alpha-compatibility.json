@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "artifactId": "sanguine-adaptation-alpha-1",
+  "modVersion": "0.1.0-mvp",
+  "readiness": "pre-alpha-compile-test",
+  "target": {
+    "platform": "Windows PC",
+    "cyberpunk": "2.31",
+    "redscript": "0.5.31",
+    "red4ext": "1.30.0",
+    "cet": "1.37.1",
+    "phantomLiberty": "not-required"
+  },
+  "stageA": "not-run",
+  "stageB": "locked"
+}

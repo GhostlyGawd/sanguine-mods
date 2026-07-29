@@ -1,0 +1,5 @@
+dist/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+mods/sanguine-adaptation/bin/x64/plugins/cyber_engine_tweaks/mods/sanguine_adaptation/settings.json
