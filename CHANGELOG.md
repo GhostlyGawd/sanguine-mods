@@ -16,9 +16,15 @@ All notable changes to this project will be documented in this file.
 - Separate deterministic diagnostic-helper package.
 - Deterministic external alpha tester kit with an exact compatibility manifest,
   nested-package checksums, staged testing guide, and structured report.
+- Source-only Redscript API-contract helper with pinned compiler inputs,
+  handwritten signature provenance, one positive control, and four negative
+  controls.
+- Licensed real-bundle compile mode that reads but does not copy or retain a
+  tester-owned `final.redscripts`.
 
 ### Validation status
 
-- Source-level, diagnostic-security, and deterministic tests are available.
-- The alpha target is recorded, but Redscript compilation and live Cyberpunk
-  2077 testing are still required before release.
+- Source-level, diagnostic-security, advisory Redscript compilation, and
+  deterministic tests are available.
+- The alpha target is recorded, but tester-owned game-bundle compilation and
+  live Cyberpunk 2077 testing are still required before release.

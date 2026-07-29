@@ -44,9 +44,10 @@ directory, run:
 ```powershell
 Get-FileHash .\packages\sanguine-adaptation-mvp.zip -Algorithm SHA256
 Get-FileHash .\packages\sanguine-adaptation-diagnostics.zip -Algorithm SHA256
+Get-FileHash .\packages\sanguine-adaptation-redscript-contract.zip -Algorithm SHA256
 ```
 
-Compare both results with `CHECKSUMS.sha256`. Stop and report **blocked** if a
+Compare all three results with `CHECKSUMS.sha256`. Stop and report **blocked** if a
 hash differs.
 
 ## Stage A: compile and startup
@@ -56,21 +57,38 @@ Stage A does not require gameplay or a save.
 1. Record the exact game and framework versions in
    `reports/ALPHA_REPORT_TEMPLATE.md`.
 2. Confirm that the checksums match.
-3. Install `packages/sanguine-adaptation-mvp.zip` through the isolated profile
+3. Extract `packages/sanguine-adaptation-redscript-contract.zip` to a local
+   directory outside the game installation.
+4. From that directory, run:
+
+   ```powershell
+   .\tools\redscript-contract\Invoke-SanguineContractCheck.ps1 `
+     -Prepare `
+     -GameBundle 'C:\path\to\Cyberpunk 2077\r6\cache\final.redscripts'
+   ```
+
+   `-Prepare` downloads the pinned public Redscript CLI and bootstrap bundle.
+   It performs no upload. The helper reads the tester-owned game bundle in
+   place, writes only to a temporary directory, and does not copy or retain the
+   bundle. Do not share the raw compiler output if it contains a personal path.
+5. Record the licensed real-bundle compile result. Stop if it fails or is
+   blocked.
+6. Install `packages/sanguine-adaptation-mvp.zip` through the isolated profile
    or extract its game-root paths into the test installation.
-4. Start Cyberpunk 2077.
-5. Wait until the main menu appears.
-6. Exit the game.
-7. Extract `packages/sanguine-adaptation-diagnostics.zip` outside the game
+7. Start Cyberpunk 2077.
+8. Wait until the main menu appears.
+9. Exit the game.
+10. Extract `packages/sanguine-adaptation-diagnostics.zip` outside the game
    installation.
-8. Follow `DIAGNOSTICS.md` and create a local sanitized report.
-9. Inspect `report.json`, `redscript.txt`, and `cet.txt`.
-10. Complete the Stage A section of the report template.
+11. Follow `DIAGNOSTICS.md` and create a local sanitized report.
+12. Inspect `report.json`, `redscript.txt`, and `cet.txt`.
+13. Complete the Stage A section of the report template.
 
 Use these results:
 
-- **pass**: Redscript compiles without an error caused by Sanguine Adaptation,
-  CET loads the mod, and the game reaches the main menu.
+- **pass**: the licensed real-bundle helper compiles the source, startup
+  Redscript compilation has no error caused by Sanguine Adaptation, CET loads
+  the mod, and the game reaches the main menu.
 - **fail**: the exact target environment produces a Sanguine-caused compile or
   startup error.
 - **blocked**: the environment, checksum, installation, or evidence is not

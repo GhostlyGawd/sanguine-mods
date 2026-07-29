@@ -19,12 +19,23 @@ target is `config/alpha-compatibility.json`. Stage A covers compilation and
 startup. Stage B gameplay testing remains locked until the owner approves it
 after reviewing Stage A evidence.
 
+The repository also contains a source-only Redscript API-contract helper. Its
+authoritative tool and declaration pins are in
+`config/redscript-contract.json`. The synthetic check is advisory. It cannot
+replace compilation against a tester-owned game bundle or a startup test.
+
 ## Product boundaries
 
 - Money On Kill is an independent existing mod.
 - This repository does not import or change Money On Kill source.
 - The MVP does not create shared services, external infrastructure, network
   integrations, automatic telemetry, or a new repository.
+- The installed mod and diagnostic helper perform no network request. The
+  separate developer contract helper downloads only pinned public compiler
+  inputs when a user explicitly selects `-Prepare`; it performs no upload.
+- The repository and alpha package do not contain `final.redscripts`,
+  proprietary game data, a compiler executable, or a decompiled game method
+  body.
 - Normal validated feature-branch commits and pushes are authorized by
   `AGENTS.md`. Merge, GitHub release, and Nexus publication remain separate
   owner actions.
@@ -43,6 +54,7 @@ Behavior, configuration, setup, packaging, privacy, compatibility, and validatio
 - `README.md`
 - `docs/SANGUINE_ADAPTATION.md`
 - `docs/DIAGNOSTICS.md`
+- `config/redscript-contract.json`
 - `docs/testing/ALPHA_TESTER_GUIDE.md`
 - `docs/testing/ALPHA_REPORT_TEMPLATE.md`
 - `docs/DEVELOPMENT.md`

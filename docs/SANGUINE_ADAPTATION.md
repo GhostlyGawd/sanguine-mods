@@ -99,7 +99,12 @@ Money On Kill can remain installed because Sanguine Adaptation has its own names
 
 The external alpha targets Cyberpunk 2077 2.31 on Windows PC with Redscript
 0.5.31, RED4ext 1.30.0, and Cyber Engine Tweaks 1.37.1. This target is
-unverified until Stage A supplies a real compile and startup result.
+unverified until Stage A supplies a real-bundle compile and startup result.
+
+The source passes a synthetic Redscript API-contract suite with positive,
+syntax-error, type-error, missing-member, and wrapper-signature controls. The
+suite uses minimal handwritten declarations. It does not contain game code and
+does not establish that those declarations match Cyberpunk 2077 2.31.
 
 ## Diagnostic boundary
 
@@ -117,7 +122,7 @@ The reset command sets all four persistent counters to zero and refreshes the mo
 
 ## Known limits
 
-- No live Redscript compilation result exists in this environment.
+- No tester-owned game-bundle compilation result exists.
 - No supported game installation is available for save/load, attribution, modifier, uninstall, or coexistence tests.
 - Civilian and police checks rely on current game APIs and need validation after game updates.
 - The MVP does not count nonlethal takedowns.

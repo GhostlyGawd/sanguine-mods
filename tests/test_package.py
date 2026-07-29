@@ -76,17 +76,58 @@ class PackageTests(unittest.TestCase):
         )
         self.assertFalse(any(name.lower().endswith((".exe", ".dll")) for name in names))
 
+    def test_contract_package_is_source_only_exact_and_deterministic(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            temporary = Path(temporary)
+            first = temporary / "first.zip"
+            second = temporary / "second.zip"
+            PACKAGE.build_contract_package(first)
+            PACKAGE.build_contract_package(second)
+            first_digest = hashlib.sha256(first.read_bytes()).hexdigest()
+            second_digest = hashlib.sha256(second.read_bytes()).hexdigest()
+            with zipfile.ZipFile(first) as archive:
+                names = archive.namelist()
+                packaged_system = archive.read(
+                    "mods/sanguine-adaptation/r6/scripts/"
+                    "sanguine_adaptation/SanguineAdaptationSystem.reds"
+                )
+
+        self.assertEqual(first_digest, second_digest)
+        self.assertEqual(
+            names,
+            [archive_name for _, archive_name in PACKAGE.collect_contract_package_files()],
+        )
+        self.assertFalse(
+            any(name.lower().endswith((".exe", ".dll", ".redscripts")) for name in names)
+        )
+        self.assertEqual(
+            packaged_system,
+            (
+                PACKAGE.MOD_ROOT
+                / "r6"
+                / "scripts"
+                / "sanguine_adaptation"
+                / "SanguineAdaptationSystem.reds"
+            ).read_bytes(),
+        )
+
     def test_alpha_kit_is_exact_and_deterministic(self):
         with tempfile.TemporaryDirectory() as temporary:
             temporary = Path(temporary)
             mod_package = temporary / "mod.zip"
             diagnostics_package = temporary / "diagnostics.zip"
+            contract_package = temporary / "contract.zip"
             first = temporary / "alpha-first.zip"
             second = temporary / "alpha-second.zip"
             PACKAGE.build_package(mod_package)
             PACKAGE.build_diagnostics_package(diagnostics_package)
-            PACKAGE.build_alpha_kit(first, mod_package, diagnostics_package)
-            PACKAGE.build_alpha_kit(second, mod_package, diagnostics_package)
+            PACKAGE.build_contract_package(contract_package)
+            PACKAGE.build_alpha_kit(
+                first, mod_package, diagnostics_package, contract_package
+            )
+            PACKAGE.build_alpha_kit(
+                second, mod_package, diagnostics_package, contract_package
+            )
 
             self.assertEqual(
                 hashlib.sha256(first.read_bytes()).hexdigest(),
@@ -102,6 +143,9 @@ class PackageTests(unittest.TestCase):
                 nested_diagnostics = archive.read(
                     root + "packages/sanguine-adaptation-diagnostics.zip"
                 )
+                nested_contract = archive.read(
+                    root + "packages/sanguine-adaptation-redscript-contract.zip"
+                )
 
         self.assertEqual(
             names,
@@ -111,6 +155,7 @@ class PackageTests(unittest.TestCase):
                 root + "CHECKSUMS.sha256",
                 root + "packages/sanguine-adaptation-mvp.zip",
                 root + "packages/sanguine-adaptation-diagnostics.zip",
+                root + "packages/sanguine-adaptation-redscript-contract.zip",
                 root + "reports/ALPHA_REPORT_TEMPLATE.md",
             ],
         )
@@ -139,6 +184,11 @@ class PackageTests(unittest.TestCase):
             + "  packages/sanguine-adaptation-diagnostics.zip",
             checksums,
         )
+        self.assertIn(
+            hashlib.sha256(nested_contract).hexdigest()
+            + "  packages/sanguine-adaptation-redscript-contract.zip",
+            checksums,
+        )
         with zipfile.ZipFile(io.BytesIO(nested_mod)) as archive:
             self.assertFalse(
                 any(name.lower().endswith((".exe", ".dll")) for name in archive.namelist())
@@ -147,17 +197,27 @@ class PackageTests(unittest.TestCase):
             self.assertFalse(
                 any(name.lower().endswith((".exe", ".dll")) for name in archive.namelist())
             )
+        with zipfile.ZipFile(io.BytesIO(nested_contract)) as archive:
+            self.assertFalse(
+                any(
+                    name.lower().endswith((".exe", ".dll", ".redscripts"))
+                    for name in archive.namelist()
+                )
+            )
 
     def test_alpha_kit_rejects_missing_nested_package(self):
         with tempfile.TemporaryDirectory() as temporary:
             temporary = Path(temporary)
             diagnostics_package = temporary / "diagnostics.zip"
+            contract_package = temporary / "contract.zip"
             PACKAGE.build_diagnostics_package(diagnostics_package)
+            PACKAGE.build_contract_package(contract_package)
             with self.assertRaisesRegex(FileNotFoundError, "alpha kit source"):
                 PACKAGE.build_alpha_kit(
                     temporary / "alpha.zip",
                     temporary / "missing-mod.zip",
                     diagnostics_package,
+                    contract_package,
                 )
 
     def test_alpha_kit_rejects_nested_package_output_collision(self):
@@ -165,13 +225,16 @@ class PackageTests(unittest.TestCase):
             temporary = Path(temporary)
             mod_package = temporary / "mod.zip"
             diagnostics_package = temporary / "diagnostics.zip"
+            contract_package = temporary / "contract.zip"
             PACKAGE.build_package(mod_package)
             PACKAGE.build_diagnostics_package(diagnostics_package)
+            PACKAGE.build_contract_package(contract_package)
             with self.assertRaisesRegex(ValueError, "must not overwrite"):
                 PACKAGE.build_alpha_kit(
                     mod_package,
                     mod_package,
                     diagnostics_package,
+                    contract_package,
                 )
 
 

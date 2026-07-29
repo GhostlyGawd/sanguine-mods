@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "artifactId": "sanguine-adaptation-alpha-1",
+  "artifactId": "sanguine-adaptation-alpha-2",
   "modVersion": "0.1.0-mvp",
   "readiness": "pre-alpha-compile-test",
   "target": {

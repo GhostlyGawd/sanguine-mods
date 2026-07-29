@@ -13,8 +13,9 @@
   without separate owner authorization.
 - Active branch: `agent/sanguine-adaptation-alpha-kit`, tracking its matching
   remote branch.
-- Current semantic state: Mod source, local diagnostic helper, deterministic
-  alpha kit, and worker validation are complete. Stage A compilation and startup
+- Current semantic state: Mod source, local diagnostic helper, advisory
+  Redscript API-contract suite, deterministic alpha-2 kit, and worker
+  validation are complete. Tester-owned game-bundle compilation and startup
   remain open; Stage B is locked.
 
 ## Plan
@@ -37,6 +38,12 @@
 - [x] Add the external tester guide and structured report template.
 - [x] Preserve the separate authorization boundary for tester contact,
   distribution, Stage B, and publication.
+- [x] Implement the advisory Redscript API-contract suite with pinned public
+  compiler inputs and positive and negative controls.
+- [x] Add a source-only licensed real-bundle compile route that does not copy or
+  retain the tester-owned bundle.
+- [x] Package the contract helper separately and include it in alpha-2 with a
+  nested checksum.
 
 ## Acceptance criteria
 
@@ -53,6 +60,10 @@ Worker-phase criteria:
 - The diagnostic helper performs no upload, persistence, game mutation, or
   background execution.
 - The alpha kit identifies exact unverified target versions and package hashes.
+- The advisory compile suite proves that the mod is internally consistent with
+  its handwritten declarations and that all four negative controls fail.
+- The contract package contains no compiler binary, proprietary game bundle,
+  decompiled game method body, credential, or upload configuration.
 - Stage A covers compile and startup only. Stage B remains locked until owner
   authorization.
 
@@ -84,10 +95,12 @@ Closeout criteria:
 | Local diagnostic report with explicit authority | Required | Separate PowerShell helper previews and writes locally; the tester owns sharing | Cancellation and noninteractive local-export tests pass | `docs/DIAGNOSTICS.md` | Deterministic proof complete |
 | Allowlisted, bounded, sanitized log extraction | Required | Two fixed log paths, bounded tail reads, Sanguine-only excerpts, redaction, and reparse rejection | Synthetic privacy, malformed-input, size, and junction tests pass | `docs/DIAGNOSTICS.md` and dated evidence | Deterministic proof complete; real-log proof open |
 | Source-only diagnostic package separate from gameplay ZIP | Required | Deterministic package contains the two PowerShell sources and guide | Exact-content, binary-exclusion, replay, and unchanged-game-package tests pass | README and `docs/DEVELOPMENT.md` | Proven |
+| Advisory Redscript API-contract check | Required | Pinned stable compiler inputs, handwritten declarations, source runner, positive control, and four negative controls | Real compiler creates the API, positive, and mod bundles; each negative control creates no bundle | README, Development guide, behavior contract, and dated evidence | Deterministic advisory proof complete; live compatibility remains open |
+| Licensed real-bundle compile helper | Required | Source-only runner reads a supplied bundle in place and writes its compiled output only in a temporary directory | Source contract and package binary-exclusion tests pass; licensed bundle execution remains open | Alpha guide and report template | Worker implementation complete; external proof open |
 | Sanitized diagnostic terminal visual | Recommended | Synthetic fixture output rendered as a static SVG | SVG path and provenance reviewed | README and dated diagnostic evidence | Proven as synthetic evidence; live visual not claimed |
 | Exact external alpha target | Required | Versioned JSON manifest records Windows PC and framework targets | Manifest-schema and exact-value tests pass | README, tester guide, and behavior compatibility section | Proven as a target; runtime support unverified |
 | Stage A before Stage B | Required | Manifest defaults to `not-run` and `locked`; tester guide requires an owner promotion decision | Stage-state and documentation contract tests pass | Tester guide and report template | Deterministic proof complete; external Stage A open |
-| Deterministic alpha kit and nested checksums | Required | Packager nests unchanged mod and diagnostic ZIPs with SHA-256 manifest | Exact-entry, replay, nested-hash, missing-input, and binary-exclusion tests pass | `docs/DEVELOPMENT.md` | Proven |
+| Deterministic alpha kit and nested checksums | Required | Alpha-2 packager nests unchanged mod, diagnostic, and contract ZIPs with SHA-256 manifest | Exact-entry, replay, nested-hash, missing-input, source-only, and binary-exclusion tests pass | `docs/DEVELOPMENT.md` | Proven |
 | External tester data boundary | Required | Guide and template prohibit saves, game bundles, raw logs, and personal data | Documentation contract checks pass; live tester compliance remains open | Tester guide, report template, and diagnostics guide | Worker proof complete; external proof open |
 | Existing architecture and diagnostic visuals | Reviewed | No runtime UI or architecture changed; current diagram and sanitized terminal capture remain accurate | Referenced assets and surrounding claims reviewed | README visuals | Reviewed and unaffected |
 | Feature-branch checkpoints and pushes | Required | Root `AGENTS.md` defines branch, identity, hook, push, cleanup, and handoff policy | Repository-policy contract test and identity hooks | `AGENTS.md`, Project Specification, and this workpad | Active and proven for the current remote branch |
@@ -99,21 +112,24 @@ Closeout criteria:
 The repository had only a one-line README before these milestones. No previous
 mod source was available for reuse. The working tree now contains the Sanguine
 Adaptation Redscript system, CET module, separate Windows diagnostic helper,
-deterministic game, diagnostic, and alpha packagers, tests, user guidance,
-behavior and data specifications, external tester materials, development guide,
-changelog, visuals, and dated evidence.
+source-only Redscript contract helper, deterministic game, diagnostic,
+contract, and alpha packagers, tests, user guidance, behavior and data
+specifications, external tester materials, development guide, changelog,
+visuals, and dated evidence.
 
 ## Validation evidence
 
-- Portfolio context resolved against audit commit
-  `ee6e44fe4498f9f624f43d2f355516f98f821148`.
+- Current portfolio context resolved against audit repository commit
+  `b0fb7f62471f507000d8d871fa20d86c003b6c09`; the repository remains
+  `untracked`.
 - Local repository baseline and clean status were verified before editing.
 - Codeweb preflight found no supported source and no graph because the repository
   was empty.
 - Dated evidence reports contain exact test totals and artifact hashes. The
   earlier reports remain historical records.
-- Earlier Codeweb structural evidence is preserved in the MVP work. The current
-  Windows-hosted connector cannot resolve the Linux-native graph path.
+- Earlier Codeweb structural evidence is preserved in the MVP work. The
+  Windows-hosted connector now maps the Linux-native repository through its WSL
+  path; the current graph has no actionable finding.
 - Lua 5.3 syntax parsing passed for all four CET files with `luaparse` 0.3.1.
 - The public game-script snapshot at `fce9ab7` confirmed the death hook and
   attribution helper signatures used by the MVP. The review replaced an invalid
@@ -126,6 +142,9 @@ changelog, visuals, and dated evidence.
 - Alpha-kit implementation, exact targets, checksums, tests, documentation
   alignment, and external gates are recorded in
   `docs/evidence/2026-07-29-alpha-kit.md`.
+- Advisory compiler execution, control results, tool pins, source-only package,
+  alpha-2 checksums, and remaining live gates are recorded in
+  `docs/evidence/2026-07-29-redscript-api-contract.md`.
 
 ## Uncertainties and assumptions
 
@@ -136,27 +155,28 @@ changelog, visuals, and dated evidence.
 
 ## Blockers and required human action
 
-- No Cyberpunk 2077 installation, CET runtime, Redscript compiler, or Money On Kill
-  source was detected on this machine.
+- No Cyberpunk 2077 installation, CET runtime, licensed game bundle, or Money On
+  Kill source is available on this machine. The pinned standalone Redscript CLI
+  is available for the advisory suite.
 - A trusted external tester must provide the compatible runtime and execute the
   live gameplay and real-log validation gates.
 - The owner must select a license before public release.
 
 ## Handoff status
 
-The source implementation, local diagnostic helper, and alpha kit are
-checkpointed on the active remote feature branch. Distribution to testers and
-all external validation still require separate owner action. No backend,
-merge, release, or package publication action was performed.
+The source implementation, local diagnostic helper, API-contract suite, and
+alpha-2 kit are maintained on the active feature branch. Distribution to
+testers and all external validation still require separate owner action. No
+backend, merge, release, or package publication action was performed.
 
 ## Next owner, gates, evidence, and resume route
 
 - Current owner: Codex implementation session.
 - Next owner decision: select and authorize a trusted external Stage A tester
   and delivery channel.
-- Remaining gates: Stage A compile and startup, owner promotion decision, Stage B
-  lifecycle matrix, compatibility and uninstall tests, real-log review,
-  screenshots, and license decision.
+- Remaining gates: tester-owned game-bundle compile, Stage A startup, owner
+  promotion decision, Stage B lifecycle matrix, compatibility and uninstall
+  tests, real-log review, screenshots, and license decision.
 - Evidence destinations: `docs/evidence/2026-07-29-sanguine-adaptation-mvp.md`
   and the later dated evidence reports in the same directory.
 - Resume route: read this workpad, run the commands in `docs/DEVELOPMENT.md`, then

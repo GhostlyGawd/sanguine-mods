@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "mode": "advisory-api-contract",
+  "target": {
+    "cyberpunk": "2.31",
+    "redscript": "0.5.31"
+  },
+  "compiler": {
+    "asset": "redscript-cli.exe",
+    "url": "https://github.com/jac3km4/redscript/releases/download/v0.5.31/redscript-cli.exe",
+    "sha256": "cdcbed2e0c943322bbcbbac4a9c62ef29adc5620e4b0934f0d2a31a8282b5b62"
+  },
+  "bootstrapBundle": {
+    "asset": "predef.redscripts",
+    "url": "https://raw.githubusercontent.com/jac3km4/redscript/v0.5.31/resources/predef.redscripts",
+    "sha256": "16413ac7ccd89d864780a749239e1629889e07864fd984bd0a1d159d29be0d29"
+  },
+  "provenance": "tools/redscript-contract/provenance.json",
+  "declarations": "tools/redscript-contract/stubs/cyberpunk-2.31-api.reds",
+  "limitations": [
+    "The synthetic declarations are not the proprietary Cyberpunk script bundle.",
+    "A pass does not prove that the declarations match the installed game.",
+    "A pass does not prove startup, persistence, wrapper composition, CET binding, or gameplay behavior.",
+    "Public beta remains locked until a licensed installation passes real-bundle compilation and startup."
+  ]
+}

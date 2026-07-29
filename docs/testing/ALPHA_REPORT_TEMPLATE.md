@@ -5,11 +5,12 @@ files, game files, raw logs, or `final.redscripts`.
 
 ## Artifact
 
-- Artifact ID: `sanguine-adaptation-alpha-1`
+- Artifact ID: `sanguine-adaptation-alpha-2`
 - Test date in UTC:
 - Tester alias:
 - Mod package SHA-256 matches `CHECKSUMS.sha256`: yes / no
 - Diagnostic package SHA-256 matches `CHECKSUMS.sha256`: yes / no
+- Contract package SHA-256 matches `CHECKSUMS.sha256`: yes / no
 
 ## Environment
 
@@ -25,6 +26,7 @@ files, game files, raw logs, or `final.redscripts`.
 ## Stage A
 
 - Result: not-run / pass / fail / blocked
+- Licensed real-bundle compile helper: not-run / pass / fail / blocked
 - Redscript compilation:
 - CET mod load:
 - Main menu reached:

@@ -11,6 +11,8 @@ DIAGNOSTICS = ROOT / "tools" / "diagnostics"
 ALPHA_MANIFEST = ROOT / "config" / "alpha-compatibility.json"
 ALPHA_GUIDE = ROOT / "docs" / "testing" / "ALPHA_TESTER_GUIDE.md"
 ALPHA_REPORT = ROOT / "docs" / "testing" / "ALPHA_REPORT_TEMPLATE.md"
+CONTRACT_CONFIG = ROOT / "config" / "redscript-contract.json"
+CONTRACT_ROOT = ROOT / "tools" / "redscript-contract"
 
 
 def read(path):
@@ -191,7 +193,7 @@ class ContractTests(unittest.TestCase):
     def test_alpha_manifest_and_stage_authority_contract(self):
         manifest = json.loads(ALPHA_MANIFEST.read_text(encoding="utf-8"))
         self.assertEqual(manifest["schemaVersion"], 1)
-        self.assertEqual(manifest["artifactId"], "sanguine-adaptation-alpha-1")
+        self.assertEqual(manifest["artifactId"], "sanguine-adaptation-alpha-2")
         self.assertEqual(manifest["modVersion"], "0.1.0-mvp")
         self.assertEqual(manifest["readiness"], "pre-alpha-compile-test")
         self.assertEqual(
@@ -207,6 +209,47 @@ class ContractTests(unittest.TestCase):
         )
         self.assertEqual(manifest["stageA"], "not-run")
         self.assertEqual(manifest["stageB"], "locked")
+
+    def test_redscript_contract_is_advisory_pinned_and_source_only(self):
+        configuration = json.loads(CONTRACT_CONFIG.read_text(encoding="utf-8"))
+        provenance = json.loads(
+            (CONTRACT_ROOT / "provenance.json").read_text(encoding="utf-8")
+        )
+        declarations = read(
+            CONTRACT_ROOT / "stubs" / "cyberpunk-2.31-api.reds"
+        )
+        runner = read(ROOT / "scripts" / "check_redscript_contract.py")
+        self.assertEqual(configuration["mode"], "advisory-api-contract")
+        self.assertEqual(configuration["target"]["cyberpunk"], "2.31")
+        self.assertEqual(configuration["target"]["redscript"], "0.5.31")
+        self.assertEqual(
+            configuration["compiler"]["sha256"],
+            "cdcbed2e0c943322bbcbbac4a9c62ef29adc5620e4b0934f0d2a31a8282b5b62",
+        )
+        self.assertEqual(
+            configuration["bootstrapBundle"]["sha256"],
+            "16413ac7ccd89d864780a749239e1629889e07864fd984bd0a1d159d29be0d29",
+        )
+        self.assertIn(
+            "cannot establish live game compatibility",
+            " ".join(provenance["limitations"]),
+        )
+        self.assertNotIn("IScriptable", declarations)
+        for control in [
+            "positive",
+            "syntax-error",
+            "type-error",
+            "missing-member",
+            "wrapped-signature",
+        ]:
+            self.assertTrue((CONTRACT_ROOT / "fixtures" / control).is_dir())
+        self.assertIn("urllib.request.urlopen", runner)
+        self.assertIn("--prepare", runner)
+        self.assertIn("--game-bundle", runner)
+        self.assertNotIn(
+            "urlopen",
+            "\n".join(read(path) for path in MOD.rglob("*") if path.is_file()),
+        )
 
     def test_alpha_tester_documents_fail_closed(self):
         guide = read(ALPHA_GUIDE)
