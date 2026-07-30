@@ -2,11 +2,17 @@
 
 Experimental Cyberpunk 2077 mods by Sanguine.
 
+![Sanguine Adaptation promotional artwork with a red cybernetic heart and the public-beta title](docs/assets/nexus/sanguine-adaptation-hero.png)
+
 ## Sanguine Adaptation
 
 Sanguine Adaptation rewards confirmed, player-attributed combat kills with a small permanent health bonus. Firearm, melee, and quickhack kills have separate counters, but all three methods contribute to one Adaptation track.
 
-This repository currently contains an MVP source implementation. It is not a tested Nexus Mods release.
+Version 0.1.0 is prepared as an experimental Nexus public beta. The maintainer
+does not have a Cyberpunk 2077 installation and has not completed game compile,
+startup, save, or gameplay tests. Deterministic source, package, and advisory
+API-contract checks pass. Community reports on the Nexus Posts tab will guide
+updates.
 
 ### Default presets
 
@@ -38,12 +44,14 @@ flowchart LR
 
 Use versions that support your installed Cyberpunk 2077 patch. This repository does not bundle these dependencies.
 
-### Development install
+### Install
 
-1. Copy the contents of `mods/sanguine-adaptation` into the Cyberpunk 2077 installation directory.
-2. Start the game and load a disposable test save.
-3. Open the Cyber Engine Tweaks overlay.
-4. Open the **Sanguine Adaptation** window and select a preset.
+1. Install the required frameworks.
+2. Extract `Sanguine-Adaptation-0.1.0-beta.zip` into the Cyberpunk 2077
+   installation directory.
+3. Start the game and load a disposable test save.
+4. Open the Cyber Engine Tweaks overlay.
+5. Open the **Sanguine Adaptation** window and select a preset.
 
 Do not use a valued save for initial testing. The persistent counters use schema version 1, but this source has not completed live save/load validation.
 
@@ -66,7 +74,7 @@ On Windows, run the advisory Redscript API-contract check:
 bootstrap bundle. The helper verifies both SHA-256 digests. Later runs can use
 the local cache without network access.
 
-The package command creates:
+The default package command creates:
 
 - `dist/sanguine-adaptation-mvp.zip`, which contains only game files
 - `dist/sanguine-adaptation-diagnostics.zip`, which contains the optional,
@@ -78,18 +86,24 @@ The package command creates:
 
 See [Development](docs/DEVELOPMENT.md) for the validation workflow.
 
-### External alpha status
+For the public beta file, run:
+
+```sh
+python3 scripts/package.py \
+  --output dist/Sanguine-Adaptation-0.1.0-beta.zip
+```
+
+### Public beta status
 
 The current compatibility target is Cyberpunk 2077 2.31 on Windows PC with
 Redscript 0.5.31, RED4ext 1.30.0, and Cyber Engine Tweaks 1.37.1. These are
-unverified alpha targets, not proven support claims.
+unverified public-beta targets, not proven support claims.
 
 The source passes the advisory synthetic API-contract check. That result does
-not prove compatibility with the installed game. Stage A still requires
-compilation against a tester-owned `final.redscripts` and reaching the main
-menu. Stage B gameplay testing remains locked until the repository owner
-reviews a Stage A pass. External testers must follow the
-[Alpha Tester Guide](docs/testing/ALPHA_TESTER_GUIDE.md).
+not prove compatibility with the installed game. The maintainer has not run the
+game build. Public users are the first live compatibility testers. The
+[Nexus listing copy](docs/nexus/LISTING.md) discloses this limit and requests
+versioned reports on Nexus Posts.
 
 ### Behavior and limits
 
@@ -120,6 +134,8 @@ package, or retain that game file.
 
 ![Sanitized terminal capture of the local diagnostic helper showing one Redscript match, one CET match, and network upload disabled](docs/assets/diagnostic-helper-preview.svg)
 
+![Firearm, melee, and quickhack symbols converging into one permanent-health progression core](docs/assets/nexus/sanguine-adaptation-progression.png)
+
 ### Uninstall
 
 1. Disable Sanguine Adaptation in its CET window and load the save once. This removes the active runtime health modifier.
@@ -131,11 +147,14 @@ Per-save counters can remain as inert save data after uninstall. Use the confirm
 ### Project status
 
 Current worker evidence is in the
-[Redscript API-contract report](docs/evidence/2026-07-29-redscript-api-contract.md).
+[Nexus public-beta preparation report](docs/evidence/2026-07-29-nexus-public-beta-preparation.md).
 Real-bundle compilation, startup, and gameplay evidence remain open. A license
-has not been selected. Do not redistribute this source or a package without
-the owner’s permission.
+has not been selected for the source. The owner can distribute the versioned
+package through the Nexus page under its recorded page permissions. Do not
+redistribute the source or package elsewhere without the owner’s permission.
 
-For defects, open a GitHub issue with the game version, dependency versions,
-and reproduction steps. A tester can attach a reviewed report created by the
-optional diagnostic helper. Do not attach a valued save or unreviewed logs.
+For public-beta defects, post on the Nexus Posts tab with the game version,
+dependency versions, other relevant mods, and reproduction steps. Include only
+a short reviewed Sanguine-related log excerpt. Do not post a valued save, game
+bundle, raw log, username, full local path, credential, or unrelated personal
+data. The mod does not upload telemetry.

@@ -21,6 +21,6 @@
     "The synthetic declarations are not the proprietary Cyberpunk script bundle.",
     "A pass does not prove that the declarations match the installed game.",
     "A pass does not prove startup, persistence, wrapper composition, CET binding, or gameplay behavior.",
-    "Public beta remains locked until a licensed installation passes real-bundle compilation and startup."
+    "The owner can publish an explicitly unverified public beta, but this advisory result does not establish runtime support."
   ]
 }

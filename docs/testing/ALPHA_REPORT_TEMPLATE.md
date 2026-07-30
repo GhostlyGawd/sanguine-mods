@@ -1,5 +1,9 @@
 # Sanguine Adaptation Alpha Report
 
+> **Historical document:** The active public-beta feedback route is Nexus Posts
+> as defined in `docs/nexus/COMMENTS_WORKFLOW.md`. Preserve this template only
+> as alpha-2 package history.
+
 Do not include usernames, personal paths, email addresses, IP addresses, save
 files, game files, raw logs, or `final.redscripts`.
 

@@ -54,7 +54,8 @@ deterministic archive output.
 ## Package
 
 ```sh
-python3 scripts/package.py --output dist/sanguine-adaptation-mvp.zip
+python3 scripts/package.py \
+  --output dist/Sanguine-Adaptation-0.1.0-beta.zip
 ```
 
 The packager includes only files under these game-relative roots:
@@ -77,25 +78,34 @@ handwritten declarations, provenance, control fixtures, and an unchanged copy
 of the mod Redscript source. It contains no executable, DLL, `.redscripts`
 bundle, game file, credential, or upload configuration.
 
-It also creates `dist/sanguine-adaptation-alpha-2.zip`. The alpha kit nests the
+It also creates `dist/sanguine-adaptation-alpha-2.zip`. This historical alpha
+kit nests the
 game, diagnostic, and contract packages without changing them. It adds a
 compatibility manifest, SHA-256 checksum file, tester guide, and report
 template. The archive uses fixed metadata and sorted, fixed entries.
 
-The authoritative alpha target is `config/alpha-compatibility.json`. Changing
-any packaged byte requires a new artifact ID and new dated evidence. Do not
-silently replace an alpha kit that has already been sent to a tester.
+The authoritative public-beta metadata is `config/nexus-release.json`. The
+historical alpha target remains in `config/alpha-compatibility.json`. Changing
+any published packaged byte requires a new version and new dated evidence. Do
+not replace an existing Nexus archive or alpha kit in place.
 
-## Live validation gate
+## Public-beta validation workflow
 
-The external validation sequence is:
+The owner authorized version 0.1.0 as a transparent Nexus public beta without a
+maintainer game installation. Deterministic validation is complete. Installed
+game compile, startup, and gameplay checks remain open and must not be claimed
+as passed.
 
-1. Stage A compile-only: a licensed tester runs the contract helper against
-   their own `final.redscripts`. The helper does not copy or retain the bundle.
-2. Stage A startup: install through an isolated profile, reach the main menu,
-   exit, and create a reviewed diagnostic report.
-3. Owner review: classify the result as pass, fail, or blocked.
-4. Stage B: begin the gameplay matrix only after explicit owner authorization.
+For each Nexus report:
+
+1. Confirm the exact game and framework versions.
+2. Ask for the shortest reproduction sequence.
+3. Request only a reviewed Sanguine-related log excerpt when needed.
+4. Classify the report with `docs/nexus/COMMENTS_WORKFLOW.md`.
+5. Add a deterministic regression test when the defect can be modeled offline.
+6. Update implementation, documentation, listing copy, changelog, and dated
+   evidence together.
+7. Publish a new versioned archive. Never replace a published archive in place.
 
 Use a disposable save and record:
 
@@ -105,7 +115,7 @@ Use a disposable save and record:
 - Cyber Engine Tweaks version
 - exact source commit
 
-Complete these checks before release:
+Complete these checks before describing the mod as stable or runtime-verified:
 
 1. Compile Redscript with no error or warning caused by this mod.
 2. Load a save, make one eligible kill in each method, save, exit, and reload.
@@ -121,6 +131,19 @@ Complete these checks before release:
     and confirm that it contains only sanitized Sanguine-related information.
 
 Record results in a new dated file under `docs/evidence`. Do not rewrite an older evidence report.
+
+## Nexus publication
+
+Use the field values and description in `docs/nexus/LISTING.md`. Upload the four
+PNG files under `docs/assets/nexus` in the order listed in
+`docs/nexus/MEDIA_PROVENANCE.md`.
+
+The settings image is a stylized mockup. The other launch images are
+promotional artwork. Do not present any of them as an in-game screenshot.
+
+Use the same restrictive Nexus permissions selected for Money On Kill. The
+source has no separate open-source license. Publishing the Nexus file does not
+grant permission to redistribute the repository or package elsewhere.
 
 ## Source review notes
 

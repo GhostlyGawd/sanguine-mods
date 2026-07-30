@@ -11,7 +11,9 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$repositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+$repositoryRoot = (
+    Resolve-Path (Join-Path $PSScriptRoot '..\..')
+).ProviderPath
 $scriptPath = Join-Path $repositoryRoot 'scripts\check_redscript_contract.py'
 
 if ([string]::IsNullOrWhiteSpace($ToolDirectory)) {

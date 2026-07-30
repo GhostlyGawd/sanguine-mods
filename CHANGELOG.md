@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## Unreleased
+## 0.1.0-beta - 2026-07-29
 
 ### Added
 
@@ -21,10 +21,19 @@ All notable changes to this project will be documented in this file.
   controls.
 - Licensed real-bundle compile mode that reads but does not copy or retain a
   tester-owned `final.redscripts`.
+- Windows contract-helper path resolution that works from a WSL checkout
+  exposed through a UNC filesystem path.
+- Nexus listing copy, four original promotional images, media provenance,
+  public-beta metadata, and a manual Nexus Posts feedback workflow.
 
 ### Validation status
 
 - Source-level, diagnostic-security, advisory Redscript compilation, and
   deterministic tests are available.
-- The alpha target is recorded, but tester-owned game-bundle compilation and
-  live Cyberpunk 2077 testing are still required before release.
+- Cyberpunk 2077 2.31 and current framework targets are recorded. The
+  maintainer has not run an installed-game compile, startup, save, or gameplay
+  test.
+- Version 0.1.0 is an explicitly unverified public beta. It is not described as
+  stable or runtime-verified.
+- The mod contains no telemetry. Community reports are manual through Nexus
+  Posts.

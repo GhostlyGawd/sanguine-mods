@@ -1,4 +1,4 @@
-# Sanguine Adaptation MVP
+# Sanguine Adaptation
 
 ## Behavior contract
 
@@ -97,9 +97,11 @@ The CET update callback polls system status at a low frequency for UI synchroniz
 
 Money On Kill can remain installed because Sanguine Adaptation has its own namespaces, files, state, and modifier. Live coexistence testing is still required.
 
-The external alpha targets Cyberpunk 2077 2.31 on Windows PC with Redscript
+The experimental public beta targets Cyberpunk 2077 2.31 on Windows PC with Redscript
 0.5.31, RED4ext 1.30.0, and Cyber Engine Tweaks 1.37.1. This target is
-unverified until Stage A supplies a real-bundle compile and startup result.
+unverified until community evidence supplies a real-bundle compile, startup,
+and gameplay result. The maintainer has no game installation and has not run
+those checks.
 
 The source passes a synthetic Redscript API-contract suite with positive,
 syntax-error, type-error, missing-member, and wrapper-signature controls. The
@@ -122,8 +124,10 @@ The reset command sets all four persistent counters to zero and refreshes the mo
 
 ## Known limits
 
-- No tester-owned game-bundle compilation result exists.
+- No installed-game compilation result exists.
 - No supported game installation is available for save/load, attribution, modifier, uninstall, or coexistence tests.
 - Civilian and police checks rely on current game APIs and need validation after game updates.
 - The MVP does not count nonlethal takedowns.
 - The MVP does not provide custom HUD assets, perk trees, contracts, or method-specific rewards.
+- Public-beta feedback is manual through Nexus Posts. The mod contains no
+  telemetry and performs no upload.

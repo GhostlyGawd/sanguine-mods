@@ -1,5 +1,9 @@
 # Sanguine Adaptation Alpha Tester Guide
 
+> **Historical document:** The owner replaced this private staged handoff with
+> the transparent Nexus public-beta workflow in `docs/nexus/LISTING.md`.
+> Preserve this guide only as alpha-2 package history.
+
 This kit is an unverified compile-test alpha. It is not a public beta or a
 release. The repository owner decides when testing can advance to the next
 stage.

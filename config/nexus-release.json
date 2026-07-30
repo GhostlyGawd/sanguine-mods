@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "artifactId": "sanguine-adaptation-0.1.0-beta",
+  "modVersion": "0.1.0",
+  "readiness": "experimental-public-beta",
+  "channel": "Nexus Mods",
+  "mainFile": "Sanguine-Adaptation-0.1.0-beta.zip",
+  "mainFileSha256": "d8b5a1ba5975401127d9e95e384ac1312885f254f6201fd1365bb606625bf5be",
+  "target": {
+    "platform": "Windows PC",
+    "cyberpunk": "2.31",
+    "redscript": "0.5.31",
+    "red4ext": "1.30.0",
+    "cet": "1.37.1",
+    "phantomLiberty": "not-required"
+  },
+  "validation": {
+    "offlineDeterministicTests": "passed",
+    "advisoryApiContract": "passed",
+    "maintainerGameCompile": "not-run",
+    "maintainerStartup": "not-run",
+    "maintainerGameplay": "not-run"
+  },
+  "feedback": {
+    "primary": "Nexus Mods Posts",
+    "automaticTelemetry": false
+  }
+}

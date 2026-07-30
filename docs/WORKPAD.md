@@ -1,22 +1,25 @@
-# Sanguine Adaptation MVP Workpad
+# Sanguine Adaptation Workpad
 
 ## Identity and authoritative state
 
 - Repository: `GhostlyGawd/sanguine-mods`
 - Branch and baseline: `main` at `48856a057f8126f3ce2c391e82fe52788c18c31b`
-- Portfolio state: `untracked`
-- Approved outcome: Build the Sanguine Adaptation vertical slice, opt-in local
-  diagnostic helper, and controlled external alpha tester kit.
+- Portfolio state: `inventory-only` in the latest observed portfolio audit.
+- Approved outcome: Publish Sanguine Adaptation version 0.1.0 as a transparent
+  Nexus public beta with complete listing copy, original launch images, manual
+  Nexus Posts feedback, and no telemetry.
 - Delivery boundary: Commit validated logical checkpoints and push active
-  `agent/` feature branches as work progresses. Do not merge, force-push,
-  release, publish packages, change repository settings, or choose a license
-  without separate owner authorization.
+  `agent/` feature branches as work progresses. Nexus page creation, file and
+  image upload, and public-beta publication are authorized. Do not merge,
+  force-push, create a GitHub release, change repository settings, or choose a
+  source license without separate owner authorization.
 - Active branch: `agent/sanguine-adaptation-alpha-kit`, tracking its matching
   remote branch.
 - Current semantic state: Mod source, local diagnostic helper, advisory
-  Redscript API-contract suite, deterministic alpha-2 kit, and worker
-  validation are complete. Tester-owned game-bundle compilation and startup
-  remain open; Stage B is locked.
+  Redscript API-contract suite, historical alpha-2 kit, public-beta listing
+  copy, release metadata, four launch images, and worker validation are
+  complete. Installed-game compilation, startup, and gameplay remain open and
+  are disclosed to public users.
 
 ## Plan
 
@@ -44,6 +47,15 @@
   retain the tester-owned bundle.
 - [x] Package the contract helper separately and include it in alpha-2 with a
   nested checksum.
+- [x] Replace the private staged handoff with the owner-approved Nexus
+  public-beta workflow.
+- [x] Create release metadata, listing copy, manual comments workflow, and
+  public-beta evidence.
+- [x] Generate, inspect, caption, and record provenance for four original Nexus
+  launch images.
+- [x] Build and checksum the versioned Nexus main file.
+- [ ] Create the Nexus page, upload the main file and images, publish, and
+  record the public URL.
 
 ## Acceptance criteria
 
@@ -59,27 +71,30 @@ Worker-phase criteria:
 - The diagnostic helper creates only a local, sanitized, three-file report.
 - The diagnostic helper performs no upload, persistence, game mutation, or
   background execution.
-- The alpha kit identifies exact unverified target versions and package hashes.
+- The public-beta manifest identifies exact unverified target versions and the
+  intended Nexus filename.
 - The advisory compile suite proves that the mod is internally consistent with
   its handwritten declarations and that all four negative controls fail.
 - The contract package contains no compiler binary, proprietary game bundle,
   decompiled game method body, credential, or upload configuration.
-- Stage A covers compile and startup only. Stage B remains locked until owner
-  authorization.
+- The listing clearly states that the maintainer has not run compile, startup,
+  save, or gameplay checks.
+- Nexus Posts are the feedback channel. No automatic telemetry exists.
 
 Post-merge criteria:
 
 - None. No merge or pull request is authorized for this milestone.
 
-Closeout criteria:
+Stable-release criteria:
 
 - Compile against a recorded Cyberpunk 2077 and Redscript runtime.
 - Validate player attribution, exclusions, per-save isolation, lifecycle behavior,
   Money On Kill coexistence, and uninstall safety in a disposable test save.
-- Capture sanitized, versioned UI and milestone screenshots.
+- Capture sanitized, versioned UI and milestone screenshots when a community
+  tester supplies usable evidence with permission.
 - Run the helper against current real Redscript and CET logs, then inspect the
   report for unrelated or personal data.
-- Select a license before any public release.
+- Select a source license before granting repository redistribution rights.
 
 ## Alignment table
 
@@ -99,13 +114,16 @@ Closeout criteria:
 | Licensed real-bundle compile helper | Required | Source-only runner reads a supplied bundle in place and writes its compiled output only in a temporary directory | Source contract and package binary-exclusion tests pass; licensed bundle execution remains open | Alpha guide and report template | Worker implementation complete; external proof open |
 | Sanitized diagnostic terminal visual | Recommended | Synthetic fixture output rendered as a static SVG | SVG path and provenance reviewed | README and dated diagnostic evidence | Proven as synthetic evidence; live visual not claimed |
 | Exact external alpha target | Required | Versioned JSON manifest records Windows PC and framework targets | Manifest-schema and exact-value tests pass | README, tester guide, and behavior compatibility section | Proven as a target; runtime support unverified |
-| Stage A before Stage B | Required | Manifest defaults to `not-run` and `locked`; tester guide requires an owner promotion decision | Stage-state and documentation contract tests pass | Tester guide and report template | Deterministic proof complete; external Stage A open |
+| Historical Stage A before Stage B | Historical | Alpha manifest defaults to `not-run` and `locked`; tester guide preserves the old owner promotion decision | Stage-state and documentation contract tests pass | Historical tester guide and report template | Superseded by approved public beta |
 | Deterministic alpha kit and nested checksums | Required | Alpha-2 packager nests unchanged mod, diagnostic, and contract ZIPs with SHA-256 manifest | Exact-entry, replay, nested-hash, missing-input, source-only, and binary-exclusion tests pass | `docs/DEVELOPMENT.md` | Proven |
 | External tester data boundary | Required | Guide and template prohibit saves, game bundles, raw logs, and personal data | Documentation contract checks pass; live tester compliance remains open | Tester guide, report template, and diagnostics guide | Worker proof complete; external proof open |
 | Existing architecture and diagnostic visuals | Reviewed | No runtime UI or architecture changed; current diagram and sanitized terminal capture remain accurate | Referenced assets and surrounding claims reviewed | README visuals | Reviewed and unaffected |
 | Feature-branch checkpoints and pushes | Required | Root `AGENTS.md` defines branch, identity, hook, push, cleanup, and handoff policy | Repository-policy contract test and identity hooks | `AGENTS.md`, Project Specification, and this workpad | Active and proven for the current remote branch |
-| Real screenshots with recorded runtime provenance | Required for release | Not possible without game runtime | Live gate | Dated evidence record | Blocked |
-| License | Required for release | Owner decision required | Not applicable | README readiness section | Blocked |
+| Nexus public-beta release metadata | Required | `config/nexus-release.json` records version, channel, target, evidence state, filename, and no-telemetry feedback boundary | Release-contract test | Listing, README, Project Specification, and dated evidence | Prepared |
+| Original Nexus launch media | Required | Four 1920 × 1080 PNGs and deterministic finishing script | Dimension, hash, caption, and provenance tests | Media provenance and README | Prepared |
+| Manual Nexus feedback workflow | Required | Posts template and classification process | Documentation contract test | Listing and comments workflow | Prepared |
+| Real screenshots with recorded runtime provenance | Required for stable claim | Not possible without game runtime | Live gate | Dated evidence record | Open |
+| Source license | Required for source redistribution | Owner decision required | Not applicable | README permissions section | Open |
 
 ## Implementation progress
 
@@ -120,8 +138,9 @@ visuals, and dated evidence.
 ## Validation evidence
 
 - Current portfolio context resolved against audit repository commit
-  `b0fb7f62471f507000d8d871fa20d86c003b6c09`; the repository remains
-  `untracked`.
+  `0ced6f4136b12c6251439ff72ca8f22b6dec9b61`; the repository is observed as
+  `inventory-only`. That inventory snapshot reflects the stale default branch,
+  not the current feature branch.
 - Local repository baseline and clean status were verified before editing.
 - Codeweb preflight found no supported source and no graph because the repository
   was empty.
@@ -145,12 +164,16 @@ visuals, and dated evidence.
 - Advisory compiler execution, control results, tool pins, source-only package,
   alpha-2 checksums, and remaining live gates are recorded in
   `docs/evidence/2026-07-29-redscript-api-contract.md`.
+- The owner-approved readiness change, release metadata, media provenance,
+  listing copy, privacy boundary, and missing runtime evidence are recorded in
+  `docs/evidence/2026-07-29-nexus-public-beta-preparation.md`.
 
 ## Uncertainties and assumptions
 
 - The exact Cyberpunk 2077 hook signatures and maximum-health stat identifier must
   be compiled and verified against the target runtime.
-- The source will remain explicitly experimental until live evidence exists.
+- The public file will remain explicitly experimental until live evidence
+  exists.
 - Configuration is installation-global. Progression is designed to be save-local.
 
 ## Blockers and required human action
@@ -158,26 +181,26 @@ visuals, and dated evidence.
 - No Cyberpunk 2077 installation, CET runtime, licensed game bundle, or Money On
   Kill source is available on this machine. The pinned standalone Redscript CLI
   is available for the advisory suite.
-- A trusted external tester must provide the compatible runtime and execute the
-  live gameplay and real-log validation gates.
-- The owner must select a license before public release.
+- Community users must provide the compatible runtime and live reports through
+  Nexus Posts.
+- The source remains under default copyright until the owner selects a license.
 
 ## Handoff status
 
-The source implementation, local diagnostic helper, API-contract suite, and
-alpha-2 kit are maintained on the active feature branch. Distribution to
-testers and all external validation still require separate owner action. No
-backend, merge, release, or package publication action was performed.
+The source implementation, local diagnostic helper, API-contract suite,
+historical alpha-2 kit, and public-beta materials are maintained on the active
+feature branch. Nexus publication is authorized and pending account access.
+No backend, merge, or GitHub release action is authorized.
 
 ## Next owner, gates, evidence, and resume route
 
 - Current owner: Codex implementation session.
-- Next owner decision: select and authorize a trusted external Stage A tester
-  and delivery channel.
-- Remaining gates: tester-owned game-bundle compile, Stage A startup, owner
-  promotion decision, Stage B lifecycle matrix, compatibility and uninstall
-  tests, real-log review, screenshots, and license decision.
+- Next action: build the versioned main file, publish the Nexus page and media,
+  and record the public URL.
+- Remaining stable gates: installed-game compile, startup, lifecycle matrix,
+  compatibility and uninstall tests, real-log review, and real screenshots.
 - Evidence destinations: `docs/evidence/2026-07-29-sanguine-adaptation-mvp.md`
   and the later dated evidence reports in the same directory.
-- Resume route: read this workpad, run the commands in `docs/DEVELOPMENT.md`, then
-  execute the missing live matrix in the dated evidence record.
+- Resume route: read this workpad, run the commands in `docs/DEVELOPMENT.md`,
+  use `docs/nexus/LISTING.md` for Nexus publication, then process community
+  reports with `docs/nexus/COMMENTS_WORKFLOW.md`.

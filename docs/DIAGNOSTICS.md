@@ -82,9 +82,11 @@ startup behavior.
 
 ## Submit a report
 
-No receiver exists for this milestone. Attach the reviewed ZIP manually to the
-defect-report channel specified by the mod author. Do not attach a save file or
-other game files.
+Nexus Posts are the primary public-beta feedback channel. Do not attach the full
+ZIP to a public post. Open the report and post only the short, relevant,
+reviewed Sanguine excerpt with the version and reproduction information in
+`docs/nexus/LISTING.md`.
 
-For the external alpha, attach the reviewed ZIP with a completed copy of
-`reports/ALPHA_REPORT_TEMPLATE.md`. Do not submit raw logs as a substitute.
+Do not post a save file, game bundle, `final.redscripts`, raw log, username,
+full local path, credential, or unrelated personal data. The helper and mod do
+not upload telemetry.

@@ -1,5 +1,7 @@
 from pathlib import Path
+import hashlib
 import json
+import struct
 import unittest
 
 
@@ -13,6 +15,10 @@ ALPHA_GUIDE = ROOT / "docs" / "testing" / "ALPHA_TESTER_GUIDE.md"
 ALPHA_REPORT = ROOT / "docs" / "testing" / "ALPHA_REPORT_TEMPLATE.md"
 CONTRACT_CONFIG = ROOT / "config" / "redscript-contract.json"
 CONTRACT_ROOT = ROOT / "tools" / "redscript-contract"
+NEXUS_MANIFEST = ROOT / "config" / "nexus-release.json"
+NEXUS_LISTING = ROOT / "docs" / "nexus" / "LISTING.md"
+NEXUS_MEDIA = ROOT / "docs" / "assets" / "nexus"
+NEXUS_MEDIA_PROVENANCE = ROOT / "docs" / "nexus" / "MEDIA_PROVENANCE.md"
 
 
 def read(path):
@@ -219,6 +225,9 @@ class ContractTests(unittest.TestCase):
             CONTRACT_ROOT / "stubs" / "cyberpunk-2.31-api.reds"
         )
         runner = read(ROOT / "scripts" / "check_redscript_contract.py")
+        powershell_entry = read(
+            CONTRACT_ROOT / "Invoke-SanguineContractCheck.ps1"
+        )
         self.assertEqual(configuration["mode"], "advisory-api-contract")
         self.assertEqual(configuration["target"]["cyberpunk"], "2.31")
         self.assertEqual(configuration["target"]["redscript"], "0.5.31")
@@ -246,6 +255,7 @@ class ContractTests(unittest.TestCase):
         self.assertIn("urllib.request.urlopen", runner)
         self.assertIn("--prepare", runner)
         self.assertIn("--game-bundle", runner)
+        self.assertIn(").ProviderPath", powershell_entry)
         self.assertNotIn(
             "urlopen",
             "\n".join(read(path) for path in MOD.rglob("*") if path.is_file()),
@@ -275,6 +285,74 @@ class ContractTests(unittest.TestCase):
                 self.assertIn(prohibited, normalized_report)
         self.assertIn("Owner authorization reference", report)
         self.assertIn("not-run / pass / fail / blocked", report)
+
+    def test_nexus_public_beta_contract_is_transparent(self):
+        manifest = json.loads(NEXUS_MANIFEST.read_text(encoding="utf-8"))
+        listing = read(NEXUS_LISTING)
+        project_spec = read(ROOT / "docs" / "PROJECT_SPEC.md")
+        self.assertEqual(manifest["schemaVersion"], 1)
+        self.assertEqual(
+            manifest["artifactId"], "sanguine-adaptation-0.1.0-beta"
+        )
+        self.assertEqual(manifest["modVersion"], "0.1.0")
+        self.assertEqual(manifest["readiness"], "experimental-public-beta")
+        self.assertEqual(
+            manifest["mainFile"], "Sanguine-Adaptation-0.1.0-beta.zip"
+        )
+        self.assertEqual(
+            manifest["mainFileSha256"],
+            "d8b5a1ba5975401127d9e95e384ac1312885f254f6201fd1365bb606625bf5be",
+        )
+        self.assertEqual(
+            manifest["validation"],
+            {
+                "offlineDeterministicTests": "passed",
+                "advisoryApiContract": "passed",
+                "maintainerGameCompile": "not-run",
+                "maintainerStartup": "not-run",
+                "maintainerGameplay": "not-run",
+            },
+        )
+        self.assertFalse(manifest["feedback"]["automaticTelemetry"])
+        for statement in [
+            "experimental public beta",
+            "does not have a Cyberpunk 2077 installation",
+            "Nexus **Posts** tab",
+            "contains no telemetry",
+            "Use a disposable save first",
+        ]:
+            with self.subTest(statement=statement):
+                self.assertIn(statement, listing)
+        self.assertIn(
+            "owner authorized Nexus page creation", project_spec
+        )
+
+    def test_nexus_media_is_versioned_and_disclosed(self):
+        expected_hashes = {
+            "sanguine-adaptation-hero.png":
+                "dec1f59486466d461d5a0673ea0dbcc13747daa6498b2352b842ff817fb757e5",
+            "sanguine-adaptation-progression.png":
+                "06dfe543d05cdc00ea37bf89a11581e87c135deaa5272a38ea41f52b031c24e8",
+            "sanguine-adaptation-public-beta.png":
+                "09e22fd93a1200d858f15a9bdc1d1aa591286d053a06d5bf3101688420747c0d",
+            "sanguine-adaptation-settings-preview.png":
+                "376158e598da248fac91cf4244bfd0ae87e59557237b85e61741d14518d4d8d1",
+        }
+        provenance = read(NEXUS_MEDIA_PROVENANCE)
+        normalized_provenance = " ".join(provenance.split())
+        for filename, expected_hash in expected_hashes.items():
+            with self.subTest(filename=filename):
+                path = NEXUS_MEDIA / filename
+                data = path.read_bytes()
+                self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
+                self.assertEqual(struct.unpack(">II", data[16:24]), (1920, 1080))
+                self.assertEqual(hashlib.sha256(data).hexdigest(), expected_hash)
+                self.assertIn(filename, provenance)
+                self.assertIn(expected_hash, provenance)
+        self.assertIn("not in-game screenshots", provenance)
+        self.assertIn(
+            "No Money On Kill image was copied", normalized_provenance
+        )
 
     def test_repository_git_policy_preserves_authority_and_work(self):
         policy = read(ROOT / "AGENTS.md")

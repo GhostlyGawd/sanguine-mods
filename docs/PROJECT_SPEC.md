@@ -6,7 +6,8 @@ This repository develops focused Cyberpunk 2077 gameplay mods under the Sanguine
 
 ## Current product
 
-Sanguine Adaptation is the current MVP. It converts eligible combat kills into one capped health progression track.
+Sanguine Adaptation is the current experimental public beta. It converts
+eligible combat kills into one capped health progression track.
 
 The authoritative behavior contract is [Sanguine Adaptation](SANGUINE_ADAPTATION.md). The dated evidence report records validation results. README content is installation and user guidance, not a replacement for the behavior contract.
 
@@ -14,10 +15,11 @@ The repository also contains an optional, source-only Windows diagnostic
 helper. It is a support tool, not installed gameplay behavior. Its data and
 security contract is [Sanguine Adaptation Diagnostics](DIAGNOSTICS.md).
 
-The external alpha kit is the current validation handoff. Its authoritative
-target is `config/alpha-compatibility.json`. Stage A covers compilation and
-startup. Stage B gameplay testing remains locked until the owner approves it
-after reviewing Stage A evidence.
+The current distribution handoff is the Nexus public beta. Its authoritative
+release metadata is `config/nexus-release.json`. The owner explicitly accepted
+community testing as the first live compile, startup, and gameplay evidence.
+Nexus Posts are the primary feedback channel. The earlier alpha kit and staged
+documents remain historical artifacts.
 
 The repository also contains a source-only Redscript API-contract helper. Its
 authoritative tool and declaration pins are in
@@ -37,15 +39,18 @@ replace compilation against a tester-owned game bundle or a startup test.
   proprietary game data, a compiler executable, or a decompiled game method
   body.
 - Normal validated feature-branch commits and pushes are authorized by
-  `AGENTS.md`. Merge, GitHub release, and Nexus publication remain separate
-  owner actions.
-- Tester recruitment, kit distribution, and public beta access require a
-  separate owner action.
+  `AGENTS.md`. Merge and GitHub release remain separate owner actions. The
+  owner authorized Nexus page creation, file upload, image upload, and public
+  beta publication for version 0.1.0.
 - Repository visibility, settings, topics, release tags, and licensing require a separate owner decision.
 
 ## Release rule
 
-Do not describe Sanguine Adaptation as release-ready until all required deterministic tests pass and the live validation matrix is complete on a supported game and dependency set.
+The project can publish an experimental public beta when all deterministic
+tests pass and every public surface clearly discloses the missing maintainer
+runtime evidence. Do not describe Sanguine Adaptation as stable, verified, or
+release-ready until the live validation matrix is complete on a supported game
+and dependency set.
 
 ## Documentation rule
 
@@ -54,7 +59,11 @@ Behavior, configuration, setup, packaging, privacy, compatibility, and validatio
 - `README.md`
 - `docs/SANGUINE_ADAPTATION.md`
 - `docs/DIAGNOSTICS.md`
+- `config/nexus-release.json`
 - `config/redscript-contract.json`
+- `docs/nexus/LISTING.md`
+- `docs/nexus/COMMENTS_WORKFLOW.md`
+- `docs/nexus/MEDIA_PROVENANCE.md`
 - `docs/testing/ALPHA_TESTER_GUIDE.md`
 - `docs/testing/ALPHA_REPORT_TEMPLATE.md`
 - `docs/DEVELOPMENT.md`
